@@ -2,7 +2,7 @@
 
 What changed in each release, and why. Newest first.
 
-## 0.1.0: first version
+## 0.1.0 (2026-12-31): first version
 
 **Added:** `LangChainAdapter`, a vsl-core `VSLAdapter` that passes `runConformanceSuite`, and `vslToolMiddleware`, a LangChain.js middleware that runs compiled gates before named tools, with `onDenial: "abort" | "returnToModel"`. `gateErrorFrom()` finds the refusal inside the error LangChain throws.
 
