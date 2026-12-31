@@ -1,0 +1,68 @@
+{
+  "name": "@supersemantics/vsl-langchain",
+  "version": "0.1.0",
+  "description": "LangChain.js adapter for VSL (VERBA Specification Language) governance primitives -- checks an agent's tool calls before they run. TypeScript sibling of vsl-langchain, implementing vsl-core's VSLAdapter conformance contract.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/supersemantics/VSL-LangChainjs.git"
+  },
+  "homepage": "https://github.com/supersemantics/VSL-LangChainjs#readme",
+  "bugs": {
+    "url": "https://github.com/supersemantics/VSL-LangChainjs/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node scripts/mark-cjs-dist.mjs",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@supersemantics/vsl-core": "^0.4.0"
+  },
+  "peerDependencies": {
+    "langchain": "^1.0.0"
+  },
+  "devDependencies": {
+    "@langchain/core": "^1.5.7",
+    "@langchain/langgraph": "^1.8.2",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "langchain": "1.6.16",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.11",
+    "zod": "^4.6.6"
+  },
+  "keywords": [
+    "governance",
+    "ai-safety",
+    "guardrails",
+    "langchain",
+    "langchainjs",
+    "middleware",
+    "agents",
+    "vsl",
+    "verba"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
