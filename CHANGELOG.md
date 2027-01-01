@@ -2,6 +2,14 @@
 
 What changed in each release, and why. Newest first.
 
+## 0.1.1: the guide covers Deep Agents
+
+**Before:** the guide didn't say that a deep agent's helper agents don't get the main agent's middleware. With `vslToolMiddleware` on the main agent only, a tool call it would refuse can still run through the built-in `general-purpose` helper, which has the same tools.
+
+**After:** a "With Deep Agents" section shows how to give the helpers the gate too. The code is unchanged.
+
+**If you use `createDeepAgent`:** add the gate to each helper that has the tool.
+
 ## 0.1.0 (2026-12-31): first version
 
 **Added:** `LangChainAdapter`, a vsl-core `VSLAdapter` that passes `runConformanceSuite`, and `vslToolMiddleware`, a LangChain.js middleware that runs compiled gates before named tools, with `onDenial: "abort" | "returnToModel"`. `gateErrorFrom()` finds the refusal inside the error LangChain throws.

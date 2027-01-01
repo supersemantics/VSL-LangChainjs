@@ -1,6 +1,6 @@
 {
   "name": "@supersemantics/vsl-langchain",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LangChain.js adapter for VSL (VERBA Specification Language) governance primitives -- checks an agent's tool calls before they run. TypeScript sibling of vsl-langchain, implementing vsl-core's VSLAdapter conformance contract.",
   "license": "Apache-2.0",
   "repository": {
