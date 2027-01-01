@@ -12,7 +12,7 @@ Is:
 Is not:
 
 - A replacement for vsl-core: the constructs, the ledger and the governance vocabulary live there.
-- Automatic interception. `vslToolMiddleware` must be in the agent's `middleware: [...]`, and only the tools you name are gated.
+- Automatic interception. `vslToolMiddleware` must be in the agent's `middleware: [...]`, and only the tools you name are gated. Helper agents need it too: see [With Deep Agents](#with-deep-agents-give-the-helper-agents-the-gate-too).
 - For graphs you build yourself with LangGraph.js. Use [@supersemantics/vsl-langgraph](https://github.com/supersemantics/VSL-Langgraphjs) for those.
 
 ## Install
@@ -98,6 +98,31 @@ After an abort, a saved thread ends with a tool call nobody answered, and some m
 `toolRetryMiddleware` and `toolErrorMiddleware` are safe to list before it. Both catch errors, and on their own would turn a refusal into a message and let the agent carry on. `vslToolMiddleware` remembers the refusal, doesn't run the gates again for the same call, and stops the agent before the next model call.
 
 One combination can still hide a refusal from your code: a middleware that catches the error, together with one that ends the agent early from `beforeModel` (`jumpTo: "end"`), both listed before this one. The tool still never runs, but `invoke()` returns normally.
+
+## With Deep Agents: give the helper agents the gate too
+
+An agent made with [`createDeepAgent`](https://docs.langchain.com/oss/javascript/deepagents/overview) can hand work to helper agents (subagents). **Helpers don't get the main agent's middleware.** Every deep agent has a built-in helper, `general-purpose`, with the same tools. So with a gate on the main agent only, a refund it would stop can still go out through the helper.
+
+Give the helper the gate as well:
+
+```typescript
+import { GENERAL_PURPOSE_SUBAGENT, createDeepAgent } from "deepagents";
+
+const gate = vslToolMiddleware({ issue_refund: refundLimit });
+
+const deepAgent = createDeepAgent({
+  model: "openai:gpt-5",
+  tools: [issueRefund],
+  middleware: [gate],
+  subagents: [{ ...GENERAL_PURPOSE_SUBAGENT, middleware: [gate] }], // replaces the built-in helper
+});
+```
+
+Do the same for each helper of your own that has the tool. A helper that lists no tools gets the main agent's, so it needs the gate too.
+
+Or check inside the tool itself, which covers every agent that uses it: make `await refundLimit(input)` the first line of the tool's own function.
+
+Checked with `deepagents` 1.18.0.
 
 ## What the gates see
 
